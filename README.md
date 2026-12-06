@@ -44,8 +44,7 @@ and approved `token_scope` with `profile_info()`. A saved connection alone does
 not prove readiness. For A2A, use an A2A-capable client and the current Agent Card
 at https://a2a.shopmine.ai/.well-known/agent-card.json.
 
-To bid at auction, sign in and use `get_payment_url` for a card or `buy_listing` for
-a wallet. Include `bid_amount_cents` and reuse the same `request_id` when retrying that bid.
+Sign in to use `place_bid` with `datum_id`, `bid_amount_cents` and a fresh `request_id` per bid. Card is the default. For a wallet use `payment_method="mpp"`. Retry with the same inputs. A winning bid is binding.
 
 Review the selected shop’s items, shipping, fees and total before paying. For card
 payment, share the returned private approval URL with the buyer. Every credit-card

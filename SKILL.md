@@ -82,8 +82,7 @@ ShopMine. Saving a card is optional. Each MPP purchase requires a payment
 credential for that purchase. Never collect card, bank or identity-verification
 details in chat. Keep payment credentials and private label links private.
 
-For a signed-in auction bid use `get_payment_url` for a card or `buy_listing` for a wallet.
-Include `bid_amount_cents` and a fresh `request_id` for each bid. Retry that bid with both unchanged.
+Sign in to use `place_bid` with `datum_id`, `bid_amount_cents` and a fresh `request_id` per bid. Card is the default. For a wallet use `payment_method="mpp"`. Retry with the same inputs. A winning bid is binding.
 
 Preserve operation references, request IDs and unchanged inputs when checking
 or retrying an uncertain outcome. A checkout link, created order or pending
