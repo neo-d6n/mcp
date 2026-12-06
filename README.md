@@ -7,8 +7,9 @@ is required. The public connection guide is https://shopmine.ai/llms.txt.
 ## Connect
 
 Add https://mcp.shopmine.ai/mcp through your AI client's supported remote MCP or
-connector settings. Browse public Shops and listings as a guest where your client
-supports it. Sign in with OAuth to shop and access buyer orders. Leave optional
+connector settings. Where your client supports guests, browse public shops and listings, add fixed-price
+physical items to your cart and check out one shop at a time. Sign in with OAuth
+for account purchases and buyer order history. Leave optional
 permissions unchecked for a shopping-only connection. Approve `sell` to manage
 Shops, listings, sales history and fulfillment, `payout` to manage payouts and withdraw eligible
 earnings, or `support` for seller messaging when the task requires it.
@@ -24,7 +25,7 @@ briefly and still give those manual steps. Use a documented web or desktop path
 when mobile setup controls are unavailable. A prompt or fetched guide alone
 does not connect the app. Verify guest browsing with a public Shop search, or use `profile_info()` after OAuth to confirm the account and scopes.
 
-MCP and A2A support guest public browsing. Account actions require OAuth. A2A guest clients must retain and resend the server's guest cookie; a conversation ID alone is insufficient. Clients without cookie support should use OAuth. Guest A2A usage is limited to four messages per minute, and guest conversations expire three days after creation. After sign-in, start a new authenticated context or explicitly resume an authorized existing one; guest history does not transfer. If the guest cookie expires, discard it and send a new message without task/context IDs.
+MCP and A2A support guest shopping while the guest session is valid. Account actions require OAuth. A2A guest clients must retain and resend the server's guest cookie; a conversation ID alone is insufficient. Clients without cookie support should use OAuth. Guest A2A usage is limited to four messages per minute, and guest conversations expire three days after creation. After sign-in, start a new authenticated context or explicitly resume an authorized existing one; guest history does not transfer. If the guest cookie expires, discard it and send a new message without task/context IDs.
 Both identify ShopMine Test or ShopMine Production; keep credentials and
 listing/order IDs separate.
 
@@ -42,7 +43,9 @@ and approved `token_scope` with `profile_info()`. A saved connection alone does
 not prove readiness. For A2A, use an A2A-capable client and the current Agent Card
 at https://a2a.shopmine.ai/.well-known/agent-card.json.
 
-Every credit-card checkout requires the human to review and approve payment on
+Review the selected shop’s items, shipping, fees and total before paying. For card
+payment, share the returned private approval URL with the buyer. Every credit-card
+checkout requires the human to review and approve payment on
 ShopMine. Saving a card is optional. Each MPP purchase requires a payment
 credential for that purchase. Never collect card, bank or identity-verification
 details in chat.
