@@ -73,13 +73,17 @@ access in ShopMine account settings.
 ## Use The Live Contract
 
 Use the current MCP tool descriptions, declared inputs and returned actions for
-the requested task. For fixed-price physical items, set the desired quantities,
-review the selected shop’s cart and show its lines, shipping, fees and total.
+the requested task. For guests and signed-in buyers purchasing fixed-price physical items,
+select the shop, call `add_item_to_cart` with the desired quantity even for one unit,
+and call `checkout`. Show the shop’s items, shipping, fees, return terms and total.
 Share the returned private approval URL only with the buyer choosing card payment. Every
 credit-card checkout requires the human to review and approve payment on
 ShopMine. Saving a card is optional. Each MPP purchase requires a payment
 credential for that purchase. Never collect card, bank or identity-verification
 details in chat. Keep payment credentials and private label links private.
+
+For a signed-in auction bid use `get_payment_url` for a card or `buy_listing` for a wallet.
+Include `bid_amount_cents` and a fresh `request_id` for each bid. Retry that bid with both unchanged.
 
 Preserve operation references, request IDs and unchanged inputs when checking
 or retrying an uncertain outcome. A checkout link, created order or pending

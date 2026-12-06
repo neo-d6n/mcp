@@ -7,8 +7,9 @@ is required. The public connection guide is https://shopmine.ai/llms.txt.
 ## Connect
 
 Add https://mcp.shopmine.ai/mcp through your AI client's supported remote MCP or
-connector settings. Where your client supports guests, browse public shops and listings, add fixed-price
-physical items to your cart and check out one shop at a time. Sign in with OAuth
+connector settings. Where your client supports guests, browse public shops and listings.
+Guests and signed-in buyers use `add_item_to_cart` and `checkout` for every fixed-price
+physical purchase, even one unit. Check out one shop at a time. Sign in with OAuth
 for account purchases and buyer order history. Leave optional
 permissions unchecked for a shopping-only connection. Approve `sell` to manage
 Shops, listings, sales history and fulfillment, `payout` to manage payouts and withdraw eligible
@@ -42,6 +43,9 @@ current tool descriptions and schemas. Verify the intended account, environment
 and approved `token_scope` with `profile_info()`. A saved connection alone does
 not prove readiness. For A2A, use an A2A-capable client and the current Agent Card
 at https://a2a.shopmine.ai/.well-known/agent-card.json.
+
+To bid at auction, sign in and use `get_payment_url` for a card or `buy_listing` for
+a wallet. Include `bid_amount_cents` and reuse the same `request_id` when retrying that bid.
 
 Review the selected shop’s items, shipping, fees and total before paying. For card
 payment, share the returned private approval URL with the buyer. Every credit-card
