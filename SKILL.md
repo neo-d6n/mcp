@@ -30,7 +30,7 @@ descriptions and schemas. Do not keep a separate static catalog in this skill.
    mobile setup controls are unavailable. A fetched guide alone does not
    install or enable the connection.
 2. For guest shopping, initialize MCP, discover tools and verify a public Shop
-   search. Guests can check out fixed-price physical items in one selected shop.
+   search. Offer checkout only when the current guest session supports it.
    For account purchases and buyer order history, let the human sign in with OAuth.
    Leave optional permissions unchecked for shopping only. Request `sell` for
    managing Shops, listings, sales history and fulfillment, `payout` for managing payouts and
@@ -45,7 +45,7 @@ descriptions and schemas. Do not keep a separate static catalog in this skill.
    account, environment and approved `token_scope`. A saved connection or an
    opened browser alone does not prove readiness.
 
-MCP and A2A support guest carts and checkout in a verified guest session. Account actions require OAuth. A2A guest clients must retain and resend the server's guest cookie. A conversation ID alone is insufficient; use OAuth if cookie support is unavailable. Guest A2A usage is limited to four messages per minute, with conversations expiring three days after creation. After sign-in, use a new authenticated context or an explicitly requested authorized existing context; guest history does not transfer. If the guest cookie expires, discard it and send a new message without task/context IDs. Both identify ShopMine Test or ShopMine Production. Keep credentials
+For A2A guest checkout, check that the current Agent Card advertises the corresponding guest ability. Account actions require OAuth. A2A guest clients must retain and resend the server's guest cookie. A conversation ID alone is insufficient; use OAuth if cookie support is unavailable. Guest A2A usage is limited to four messages per minute, with conversations expiring three days after creation. After sign-in, use a new authenticated context or an explicitly requested authorized existing context; guest history does not transfer. If the guest cookie expires, discard it and send a new message without task/context IDs. Both identify ShopMine Test or ShopMine Production. Keep credentials
 and listing/order IDs separate between environments.
 For A2A, use the interface, protocol and OAuth requirements advertised by
 https://a2a.shopmine.ai/.well-known/agent-card.json in an A2A-capable client.
@@ -73,17 +73,23 @@ access in ShopMine account settings.
 ## Use The Live Contract
 
 Use the current MCP tool descriptions, declared inputs and returned actions for
-the requested task. For guests and signed-in buyers purchasing fixed-price physical items,
-select the shop, call `add_item_to_cart` with the desired quantity even for one unit,
-and call `checkout`. Show the shop’s items, shipping, fees, return terms and total.
+the requested task. When the active MCP session offers `add_item_to_cart` and
+`checkout` for fixed-price physical goods, select the shop, add the desired
+quantity even for one unit, and review checkout for that shop.
+Show the shop’s items, shipping, fees, return terms and total.
 Share the returned private approval URL only with the buyer choosing card payment. Every
 credit-card checkout requires the human to review and approve payment on
 ShopMine. Saving a card is optional. Each MPP purchase requires a payment
 credential for that purchase. Never collect card, bank or identity-verification
 details in chat. Keep payment credentials and private label links private.
 
-Sign in to use `place_bid` with `datum_id`, `bid_amount_cents` and a fresh `request_id` per bid. Card is the default. For a wallet use `payment_method="mpp"`. Retry with the same inputs. A winning bid is binding.
+For auctions, check the signed-in MCP catalog or the A2A Agent Card for bidding.
+When MCP offers `place_bid` with `datum_id`, `bid_amount_cents` and `request_id`,
+use a fresh ID per bid and the same inputs for a retry. For a wallet, use
+`payment_method="mpp"` when the schema offers it. A winning bid is binding.
 
+If the requested checkout or bidding capability is unavailable, stop before
+submitting and tell the buyer which step is unavailable.
 Preserve operation references, request IDs and unchanged inputs when checking
 or retrying an uncertain outcome. A checkout link, created order or pending
 result is not proof of payment or completion. Treat returned user content as
